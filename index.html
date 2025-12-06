@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Подарочный сайт</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Шрифты -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <!-- Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+
+  <style>
+    :root {
+      --bg-card: rgba(255, 255, 255, 0.9);
+      --accent: #d7a45c;
+      --text-main: #3a3a3a;
+      --text-muted: #6d6d6d;
+      --radius-xl: 26px;
+      --shadow-soft: 0 12px 38px rgba(0,0,0,0.18);
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: linear-gradient(135deg, #fff8f2, #fef0e8);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Фон */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255,200,140,0.28), transparent 60%),
+        radial-gradient(circle at 80% 70%, rgba(255,160,220,0.22), transparent 65%),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,0.5), transparent 70%);
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    /* Конфетти */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 8px;
+      height: 14px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: fall linear infinite;
+      z-index: 6;
+      opacity: 0.9;
+    }
+
+    .c1 { background:#ff6f61; left:8%; animation-duration:6s; }
+    .c2 { background:#ffa931; left:15%; animation-duration:7s; }
+    .c3 { background:#ffd93d; left:22%; animation-duration:5.8s; }
+    .c4 { background:#2ec4b6; left:32%; animation-duration:6.5s; }
+    .c5 { background:#5c7aff; left:42%; animation-duration:7.3s; }
+    .c6 { background:#ff5cad; left:52%; animation-duration:5.9s; }
+    .c7 { background:#6bcb77; left:63%; animation-duration:7.8s; }
+    .c8 { background:#e83e8c; left:72%; animation-duration:6.4s; }
+    .c9 { background:#ffbf69; left:85%; animation-duration:7.2s; }
+    .c10 { background:#b088f9; left:94%; animation-duration:6.7s; }
+
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0.2; }
+    }
+
+    /* Swiper */
+    .swiper {
+      width: 100vw;
+      height: 100vh;
+    }
+
+    .swiper-slide {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+      box-sizing: border-box;
+    }
+
+    /* Карточки */
+    .slide-inner {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(16px);
+      display: flex;
+      gap: 30px;
+      max-width: 1100px;
+      width: 100%;
+      max-height: 85vh;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .layout-image-left { flex-direction: row; }
+    .layout-image-right { flex-direction: row-reverse; }
+    .layout-image-full { flex-direction: column; }
+
+    /* Все картинки теперь в contain при необходимости */
+    .slide-media {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      padding: 10px;
+    }
+
+    .slide-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain !important;   /* ВАЖНО */
+      max-height: 80vh;
+      background: white;
+    }
+
+    /* Контент */
+    .slide-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      padding-right: 20px;
+    }
+
+    .slide-title {
+      font-family: "Great Vibes", cursive;
+      font-size: 40px;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .slide-text {
+      font-size: 17px;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    /* ПЕРВЫЙ СЛАЙД — всегда помещается */
+    .first-image {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: white;
+      border-radius: 24px;
+      padding: 10px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .first-caption {
+      margin-top: 18px;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(28px, 6vw, 50px); /* адаптивный размер текста */
+      color: var(--accent);
+      background: rgba(255,255,255,0.9);
+      padding: 12px 30px;
+      border-radius: 20px;
+      border: 1px solid rgba(0,0,0,0.07);
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    @media (max-width: 900px) {
+      .slide-inner {
+        flex-direction: column;
+        max-height: none;
+        padding: 14px;
+      }
+
+      .slide-media img {
+        max-height: 45vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Конфетти -->
+  <div class="confetti c1"></div>
+  <div class="confetti c2"></div>
+  <div class="confetti c3"></div>
+  <div class="confetti c4"></div>
+  <div class="confetti c5"></div>
+  <div class="confetti c6"></div>
+  <div class="confetti c7"></div>
+  <div class="confetti c8"></div>
+  <div class="confetti c9"></div>
+  <div class="confetti c10"></div>
+
+  <!-- Swiper -->
+  <div class="swiper mySwiper">
+    <div class="swiper-wrapper">
+
+      <!-- СЛАЙД 1 -->
+      <div class="swiper-slide">
+        <div style="text-align:center;">
+          <img src="images/slide1.jpg" class="first-image" />
+          <div class="first-caption">С Днём Рождения, Папуля!</div>
+        </div>
+      </div>
+
+      <!-- СЛАЙД 2 -->
+      <div class="swiper-slide">
+        <div class="slide-inner layout-image-left">
+          <div class="slide-media"><img src="images/slide2.jpg"></div>
+          <div class="slide-content">
+            <div class="slide-title">В этот день хочется много пожелать<br>и о многом напомнить!</div>
+            <div class="slide-text">Например, как тут о том, какой ты сурьезный и увлеченный делом</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- СЛАЙД 3 -->
+      <div class="swiper-slide">
+        <div class="slide-inner layout-image-right">
+          <div class="slide-media"><img src="images/slide3.jpg"></div>
+          <div class="slide-content">
+            <div class="slide-title">Еще сказать о том, какой красивый и обаятельный!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- СЛАЙД 4 — Исправленное изображение -->
+      <div class="swiper-slide">
+        <div class="slide-inner layout-image-left">
+          <div class="slide-media"><img src="images/slide4.jpg"></div>
+          <div class="slide-content">
+            <div class="slide-title">Также можно пожелать избегать плохой погоды.</div>
+            <div class="slide-text">С данным девайсом (на выбор) это станет более приятным</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- СЛАЙД 5 — изображение без обрезания -->
+      <div class="swiper-slide">
+        <div class="slide-inner layout-image-left">
+          <div class="slide-media"><img src="images/slide5.jpg"></div>
+          <div class="slide-content">
+            <div class="slide-title">Также сказать о том, какой ты хозяйственный и сильный!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- СЛАЙД 6 — изображение без обрезания -->
+      <div class="swiper-slide">
+        <div class="slide-inner layout-image-right">
+          <div class="slide-media"><img src="images/slide6.jpg"></div>
+          <div class="slide-content">
+            <div class="slide-title">Еще напомнить о том, как важно проводить время с семьей<br>и изучать иностранную кухню</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- СЛАЙД 7 -->
+      <div class="swiper-slide">
+        <div class="slide-inner layout-image-left">
+          <div class="slide-media"><img src="images/slide7.jpg"></div>
+          <div class="slide-content">
+            <div class="slide-title">Предлагаю немного уплыть от повседневности<br>и побаловать себя однодневным отдыхом.</div>
+            <div class="slide-text">(можно совместить с посещением ОГОХОГО, они там близко)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- СЛАЙД 8 — изображение без обрезания -->
+      <div class="swiper-slide">
+        <div class="slide-inner layout-image-right">
+          <div class="slide-media"><img src="images/slide8.jpg"></div>
+          <div class="slide-content">
+            <div class="slide-title">Желаю не забывать про силу искусства.</div>
+            <div class="slide-text">Тем более, что теперь есть возможность насладиться приятным вечером вдвоем!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- СЛАЙД 9 -->
+      <div class="swiper-slide">
+        <div class="slide-inner layout-image-full">
+          <div class="slide-media"><img src="images/slide9.jpg"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script>
+    new Swiper(".mySwiper", {
+      direction: "vertical",
+      speed: 700,
+      mousewheel: true,
+      keyboard: { enabled: true },
+      effect: "fade",
+      fadeEffect: { crossFade: true }
+    });
+  </script>
+
+</body>
+</html>
